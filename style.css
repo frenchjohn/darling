@@ -1,0 +1,338 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+  background: #ffe4f2;
+  color: #4d0c2b;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.intro-screen,
+.main-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.9s ease, visibility 0.9s ease;
+}
+
+.intro-screen {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.intro-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top, #ffd6e8 0%, #ff9ecd 35%, #ffb7d9 70%, #ff7cab 100%);
+  filter: saturate(1.1);
+}
+
+.intro-screen.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.intro-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 2rem;
+  width: min(100%, 420px);
+  max-width: 420px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 30px;
+  box-shadow: 0 20px 60px rgba(204, 0, 102, 0.18);
+}
+
+.intro-rose {
+  width: 150px;
+  margin-bottom: 1rem;
+  animation: float 6s ease-in-out infinite;
+}
+
+.intro-content h1 {
+  font-size: 3rem;
+  margin-bottom: 0.8rem;
+  letter-spacing: 0.1em;
+  color: #9f1d69;
+}
+
+.intro-content p {
+  font-size: 1.05rem;
+  margin-bottom: 1.8rem;
+  color: #5f123d;
+}
+
+#goInside {
+  background: linear-gradient(135deg, #ff8ac9, #ff5aa8);
+  border: none;
+  color: white;
+  font-size: 1.1rem;
+  padding: 1rem 2.2rem;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 14px 25px rgba(255, 102, 180, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#goInside:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 30px rgba(255, 102, 180, 0.45);
+}
+
+.main-screen {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.main-screen.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.rain-layer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 230, 245, 0.95), rgba(255, 205, 235, 0.9));
+}
+
+.main-wrap {
+  position: relative;
+  z-index: 2;
+  width: min(95%, 900px);
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  display: grid;
+  gap: 1.8rem;
+  justify-items: center;
+}
+
+.mail-container {
+  text-align: center;
+  width: 100%;
+}
+
+.mail-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  background: linear-gradient(135deg, #ff9dc8, #ff5aa8);
+  color: #fff;
+  border: none;
+  padding: 1rem 1.8rem;
+  border-radius: 999px;
+  font-size: 1.15rem;
+  cursor: pointer;
+  box-shadow: 0 18px 35px rgba(255, 95, 153, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.mail-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 40px rgba(255, 95, 153, 0.45);
+}
+
+.mail-icon {
+  font-size: 1.5rem;
+}
+
+.mail-note {
+  margin-top: 0.9rem;
+  color: #6f1850;
+  font-size: 0.98rem;
+}
+
+.message-card {
+  width: 100%;
+  max-width: 860px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 184, 218, 0.9);
+  border-radius: 28px;
+  box-shadow: 0 20px 60px rgba(212, 78, 136, 0.16);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(24px) scale(0.96);
+  transition: max-height 0.55s ease, opacity 0.45s ease, transform 0.45s ease;
+}
+
+.message-card.open {
+  max-height: 80vh;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.message-card-inner {
+  padding: 1.6rem;
+}
+
+.message-body {
+  display: grid;
+  gap: 1.1rem;
+  max-height: 50vh;
+  overflow-y: auto;
+  padding-right: 0.2rem;
+}
+
+.message-body::-webkit-scrollbar {
+  width: 9px;
+}
+
+.message-body::-webkit-scrollbar-thumb {
+  background: rgba(196, 50, 110, 0.45);
+  border-radius: 99px;
+}
+
+.message-body::-webkit-scrollbar-track {
+  background: rgba(255, 236, 248, 0.9);
+}
+
+.message-card h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: #c22779;
+}
+
+.message-card p {
+  font-size: 1.1rem;
+  line-height: 1.75;
+  margin-bottom: 1.3rem;
+  color: #4a1339;
+}
+
+.signature {
+  font-size: 1.15rem;
+  text-align: right;
+  color: #9e1e65;
+  margin-top: 1.2rem;
+  font-weight: 600;
+}
+
+.floating-images {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.drop {
+  position: absolute;
+  width: 100px;
+  opacity: 0.95;
+  filter: drop-shadow(0 10px 20px rgba(189, 43, 110, 0.3));
+}
+
+.drop1 { left: 8%; animation: rain 12s linear infinite 0s; }
+.drop2 { left: 35%; animation: rain 10s linear infinite 1.3s; width: 90px; }
+.drop3 { left: 60%; animation: rain 13s linear infinite 0.7s; width: 110px; }
+.drop4 { left: 82%; animation: rain 11s linear infinite 2s; width: 95px; }
+
+@keyframes rain {
+  0% { transform: translateY(-260px) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(110vh) rotate(25deg); opacity: 0.2; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@media (max-width: 700px) {
+  .intro-content {
+    padding: 1.6rem;
+  }
+
+  .intro-rose {
+    width: 120px;
+  }
+
+  .intro-content h1 {
+    font-size: 2.4rem;
+  }
+
+  .intro-content p {
+    font-size: 1rem;
+    margin-bottom: 1.4rem;
+  }
+
+  #goInside {
+    width: 100%;
+    max-width: 320px;
+    padding: 0.95rem 1.6rem;
+  }
+
+  .main-wrap {
+    padding: 2.2rem 1.2rem;
+  }
+
+  .message-card {
+    padding: 1.8rem;
+  }
+
+  .message-card h2 {
+    font-size: 2rem;
+  }
+
+  .message-card p {
+    font-size: 1rem;
+  }
+
+  .drop {
+    width: 60px;
+  }
+}
+
+@media (max-width: 500px) {
+  .intro-content {
+    padding: 1.4rem;
+    border-radius: 24px;
+  }
+
+  .intro-content h1 {
+    font-size: 2rem;
+  }
+
+  #goInside {
+    padding: 0.95rem 1.2rem;
+    font-size: 1rem;
+  }
+
+  .main-wrap {
+    padding: 1.5rem 1rem;
+  }
+
+  .message-card {
+    border-radius: 24px;
+  }
+
+  .message-card h2 {
+    font-size: 1.7rem;
+  }
+
+  .message-card p {
+    font-size: 0.98rem;
+    line-height: 1.7;
+  }
+}
